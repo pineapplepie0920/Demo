@@ -1,9 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers import news
+from routers import News, User
+from utils.ExceptionHandler import exception_handler
 
 app = FastAPI()
+
+exception_handler(app)
 
 # 允许来源
 origins = [
@@ -24,4 +27,5 @@ app.add_middleware(
 def read_root():
     return {"message": "Hello FastAPI"}
 
-app.include_router(news.router)
+app.include_router(News.router)
+app.include_router(User.router)

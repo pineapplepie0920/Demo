@@ -1,8 +1,7 @@
-from click import echo
 from sqlalchemy.ext.asyncio import async_sessionmaker, AsyncSession, create_async_engine
 
 # 数据库URL
-ASYNC_DATABASE_URL = "mysql+aiomysql://root:password@localhost:3306/news_app?charset=utf8mb4"
+ASYNC_DATABASE_URL = "mysql+aiomysql://root:password@localhost:3306/database?charset=utf8mb4"
 
 # 创建异步引擎
 engine = create_async_engine(
